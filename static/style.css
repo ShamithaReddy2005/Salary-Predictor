@@ -1,0 +1,15 @@
+.form-container{
+    /* display: block; */
+    width: 20%;
+    height: fit-content;
+    margin: 130px;
+    margin-left: 250px;
+    padding: 50px 50px 50px;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+}
+
+* {
+    background-color: aqua;
+}

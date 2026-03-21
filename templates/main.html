@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- <link rel="stylesheet" href="style.css"> -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='styel.css') }}">
+    <!-- <style>
+        body {
+            font-family: Arial, sans-serif;
+            /* background-color: #f2f2f2; */
+        }
+
+        .form-container {
+            width: 350px;
+            margin: 50px auto;
+            padding: 20px;
+            /* background: white; */
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 7px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 15px;
+            padding: 8px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+    </style> -->
+</head>
+<body>
+
+    
+    <div class="container">
+        <h2>Registration Form</h2>
+
+        <form action="/result" method="post">
+
+            <!-- Country -->
+            <label>Country</label>
+            <select name="country" required>
+                <option value="">Select Country</option>
+                <option>India</option>
+                <option>United States</option>
+                <option>United Kingdom</option>
+                <option>Germany</option>
+                <option>Canada</option>
+                <option>Brazil</option>
+                <option>France</option>
+                <option>Spain</option>
+                <option>Australia</option>
+                <option>Netherlands</option>
+                <option>Poland</option>
+                <option>Italy</option>
+                <option>Russian Federation</option>
+                <option>Sweden</option>
+            </select>
+
+            <!-- Education -->
+            <label>Education Level</label>
+            <select name="education" required>
+                <option value="">Select Education</option>
+                <option>Less than a Bachelors</option>
+                <option>Bachelor’s degree</option>
+                <option>Master’s degree</option>
+                <option>Post grad</option>
+            </select>
+
+            <!-- Years Coding -->
+            <label>Years of Coding Experience</label>
+            <select name="yearscode" required>
+                <option value="">Select Years</option>
+                <option>0-2</option>
+                <option>3-5</option>
+                <option>6-10</option>
+                <option>10+</option>
+            </select>
+
+            <!-- Undergrad Major -->
+            <label>Undergraduate Major</label>
+            <select name="undergradmajor" required>
+                <option value="">Select Major</option>
+                <option>Computer science, computer engineering, or software engineering</option>
+                <option>Another engineering discipline (such as civil, electrical, mechanical, etc.)</option>
+                <option>Information systems, information technology, or system administration</option>
+                <option>A natural science (such as biology, chemistry, physics, etc.)</option>
+                <option>Mathematics or statistics </option>
+                <option>Web development or web design</option>
+                <option>A business discipline (such as accounting, finance, marketing, etc.)</option>
+                <option>A humanities discipline (such as literature, history, philosophy, etc.)</option>
+                <option>A social science (such as anthropology, psychology, political science, etc.)</option>
+                <option>Fine arts or performing arts (such as graphic design, music, studio art, etc.)</option>
+                <option>Other</option>
+            </select>
+
+            <!-- Platform -->
+            <label>Platform Worked With</label>
+            <select name="platformworkedwith" required>
+                <option value="">Select Platform</option>
+                <option>Windows</option>
+                <option>Linux</option>
+                <option>Microsoft Azure;Windows</option>
+                <option>Linux;Windows</option>
+            </select>
+
+            <!-- Tech Stack -->
+            <label>Tech Stack</label>
+            <select name="techworkedwith" required>
+                <option value="">Select Tech</option>
+                <option>Node.js</option>
+                <option>.NET;.NET Core</option>
+                <option>.NET</option>
+                <option>.NET;.NET Core;Node.js</option>
+                <option>Pandas</option>
+                <option>Node.js;React Native</option>
+                <option>Ansible</option>
+                <option>.NET;Node.js</option>
+            </select>
+
+            <!-- Experience Slider -->
+            <label>Years of Experience (0 - 50)</label>
+            <input type="range" 
+                name="experience" 
+                min="0" 
+                max="50" 
+                value="3"
+                oninput="this.nextElementSibling.value = this.value">
+
+            <output>3</output> Years
+
+            <!-- Submit -->
+            <button type="submit">Predict Salary</button>
+
+        </form>
+        {% if result %}
+            <h3>{{ result }}</h3>
+        {% endif %}
+    </div>
+
+</body>
+</html>
