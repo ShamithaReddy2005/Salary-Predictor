@@ -1,7 +1,7 @@
 # Salary-Predictor
 
 A full-stack machine learning web application that predicts developer salaries based on profile inputs like country, education, experience, tech stack, and more.
-** Live Demo **
+# Live Demo 
 salary-predictor-2xm1.onrender.com
 # Features
 
