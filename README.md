@@ -27,11 +27,15 @@ Encoded using Label Encoders for categorical features
 # Run Locally
 Step 1: Clone the repository
 git clone 'repository link'
+
 Step 2: Navigate to the project folder
 cd Salary-Predictor
+
 Step 3: Install dependencies
 pip install -r requirements.txt
+
 Step 4: Set up environment variables
 Create a '.env' file in the root folder and add: EMAIL_USER=yourgmail@gmail.com EMAIL_PASS=your-app-password
+
 Step 5: Run the app
 python app.py
