@@ -348,28 +348,17 @@
   </div>
 </div>
 
-<!-- <script>
-  // Build share URL from current URL params or set it
-  function buildShareUrl() {
-    // Flask will inject these as Jinja2 template variables
-    const params = new URLSearchParams({
-      country: "{{ country }}",
-      education: "{{ education_level }}",
-      experience: "{{ years_experience }}",
-      major: "{{ major }}",
-      platform: "{{ platform }}",
-      stack: "{{ tech_stack }}",
-      coding_exp: "{{ years_coding }}",
-      salary: "{{ predicted_salary }}"
-    });
-    return window.location.origin + '/result?' + params.toString();
-  }
 
-  document.getElementById('shareUrl').value = buildShareUrl();
+<script>
+  // ---- Share link ----
+  // Flask redirected here with every input in the URL (?country=...&predicted_salary=...),
+  // so the current address already is the shareable link.
+  document.getElementById('shareUrl').value = window.location.href;
 
+  // Copy the link and briefly show "Copied!" on the button
   function copyLink() {
-    const input = document.getElementById('shareUrl');
-    navigator.clipboard.writeText(input.value).then(() => {
+    const link = document.getElementById('shareUrl').value;
+    navigator.clipboard.writeText(link).then(() => {
       const btn = document.getElementById('copyBtn');
       btn.textContent = '✓ Copied!';
       btn.classList.add('copied');
@@ -379,50 +368,6 @@
       }, 2000);
     });
   }
-
-  // Mini comparison chart
-  const gridStyle = { color: 'rgba(148,163,184,0.08)', borderColor: 'rgba(148,163,184,0.05)' };
-  const axisStyle = { ticks: { color: '#475569', font: { size: 10 } }, grid: gridStyle };
-
-  new Chart(document.getElementById('compareChart'), {
-    type: 'bar',
-    data: {
-      labels: ['0-1', '2-3', '4-5', '6-9', '10+'],
-      datasets: [
-        {
-          label: 'Market Avg',
-          data: [42000, 58000, 74000, 92000, 120000],
-          backgroundColor: 'rgba(99,102,241,0.4)',
-          borderColor: '#6366F1',
-          borderWidth: 1,
-          borderRadius: 4,
-        },
-        {
-          label: 'You',
-          // Highlight the bar matching user's experience
-          data: [null, null, {{ predicted_salary }}, null, null],
-          backgroundColor: 'rgba(16,185,129,0.8)',
-          borderColor: '#10B981',
-          borderWidth: 1,
-          borderRadius: 4,
-        }
-      ]
-    },
-    options: {
-      plugins: {
-        legend: { labels: { color: '#64748B', font: { size: 10, family: 'DM Sans' }, boxWidth: 10 } }
-      },
-      scales: { x: axisStyle, y: { ...axisStyle, beginAtZero: true } }
-    }
-  });
-
-  // Animate range bar on load
-  setTimeout(() => {
-    document.querySelector('.range-fill').style.width = '60%';
-  }, 300);
-</script> -->
-
-<script>
   const predictedSalary = Number("{{ predicted_salary }}");
 
   const gridStyle = {
